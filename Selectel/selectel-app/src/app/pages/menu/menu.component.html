@@ -1,0 +1,25 @@
+<div class="menu-container">
+
+  <h1>Меню выбора</h1>
+
+  <div class="summary">
+    <h2>Выбрано элементов: {{ selectedCount }}</h2>
+    <h2>Общая сумма: {{ totalValue }}</h2>
+  </div>
+
+  <div class="menu-items">
+    <div *ngFor="let item of menuItems" class="menu-item">
+      <label>
+        <input
+          type="checkbox"
+          [checked]="item.checked"
+          (change)="onCheckboxChange(item.id, $event)"
+        >
+        <span class="item-label">{{ item.label }}</span>
+        <span class="item-value">({{ item.value }})</span>
+      </label>
+    </div>
+  </div>
+
+  <a routerLink="/" class="back-link">← Вернуться на главную</a>
+</div>
